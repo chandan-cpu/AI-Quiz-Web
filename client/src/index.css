@@ -1,1 +1,90 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --color-brand-50: #f4f1ff;
+  --color-brand-100: #ece5ff;
+  --color-brand-200: #d9cdff;
+  --color-brand-300: #bda3ff;
+  --color-brand-400: #9d75fb;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #6c3ef4;
+  --color-brand-700: #5b2fd0;
+  --color-brand-800: #4a2aa6;
+  --color-brand-900: #3d2582;
+
+  --radius-card: 18px;
+
+  --shadow-soft: 0 2px 10px -2px rgba(17, 12, 46, 0.06), 0 12px 32px -12px rgba(17, 12, 46, 0.10);
+  --shadow-soft-lg: 0 8px 24px -6px rgba(17, 12, 46, 0.10), 0 24px 48px -16px rgba(17, 12, 46, 0.16);
+  --shadow-glow: 0 0 0 1px rgba(139, 92, 246, 0.10), 0 8px 30px -8px rgba(108, 62, 244, 0.35);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased dark:bg-[#0b0a10] dark:text-slate-100;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: rgba(139, 92, 246, 0.25);
+}
+
+/* Slim, unobtrusive scrollbars for panels */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(139, 92, 246, 0.35);
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.glass {
+  @apply border border-white/60 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-white/5;
+}
+
+.brand-gradient {
+  background-image: linear-gradient(135deg, #6c3ef4 0%, #8b5cf6 100%);
+}
+
+.brand-gradient-text {
+  background-image: linear-gradient(135deg, #6c3ef4 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shimmer-bg {
+  background-image: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  background-size: 200% 100%;
+}
